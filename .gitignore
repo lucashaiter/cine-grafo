@@ -1,0 +1,19 @@
+# 1. Senhas e chaves secretas (NUNCA subir no GitHub)
+.env
+.env.*
+
+# 2. Ambiente virtual e arquivos temporários do Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 3. Bibliotecas do Front-end (usaremos na Fase 3)
+node_modules/
+dist/
+
+# 4. Arquivos ocultos do sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/
