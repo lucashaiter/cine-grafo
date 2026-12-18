@@ -35,3 +35,7 @@ class RecomendacaoOut(BaseModel):
     nota: float
     conexoes: list[str]
     pontuacao: int
+
+class GeneroInfoOut(BaseModel):
+    nome: str
+    total_filmes: int

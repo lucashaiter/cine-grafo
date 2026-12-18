@@ -9,6 +9,7 @@ from schemas import (
     FilmeDetalheOut,
     FilmeResumoOut,
     RecomendacaoOut,
+    GeneroInfoOut
 )
 
 app = FastAPI(
@@ -153,3 +154,15 @@ def criar_filme(filme: FilmeCreateIn, session: Session = Depends(get_session)):
     ).single()
 
     return registro.data()
+
+@app.get("/generos", response_model=list[GeneroInfoOut], tags=["Gêneros"])
+def listar_generos(session: Session = Depends(get_session)):
+    query = """
+        MATCH (g:Genero)
+        OPTIONAL MATCH (f:Filme)-[:PERTENCE_A]->(g)
+        RETURN g.nome AS nome, count(DISTINCT f) AS total_filmes
+        ORDER BY total_filmes DESC, nome ASC
+    """
+    
+    resultados = session.run(query)
+    return [record.data() for record in resultados]
